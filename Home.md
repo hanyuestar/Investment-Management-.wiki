@@ -39,15 +39,15 @@ cd web && npm install && npm run build                        # 前端（由后�
 
 | 总览 · 8 张 KPI + 持仓看板 | 绩效 · XIRR / TWR / 基准 α |
 |---|---|
-| ![总览](https://cdn.jsdelivr.net/gh/hanyuestar/Investment-Management-@main/screenshots/desktop-dashboard.png) | ![绩效](https://cdn.jsdelivr.net/gh/hanyuestar/Investment-Management-@main/screenshots/desktop-performance.png) |
+| ![总览](https://cdn.jsdelivr.net/gh/hanyuestar/Investment-Management-@v1.0.0/screenshots/desktop-dashboard.png) | ![绩效](https://cdn.jsdelivr.net/gh/hanyuestar/Investment-Management-@v1.0.0/screenshots/desktop-performance.png) |
 
 | 配置 · 目标比例与再平衡 | 风险 · 集中度 + 止盈止损预警 |
 |---|---|
-| ![配置](https://cdn.jsdelivr.net/gh/hanyuestar/Investment-Management-@main/screenshots/desktop-allocation.png) | ![风险](https://cdn.jsdelivr.net/gh/hanyuestar/Investment-Management-@main/screenshots/desktop-risk.png) |
+| ![配置](https://cdn.jsdelivr.net/gh/hanyuestar/Investment-Management-@v1.0.0/screenshots/desktop-allocation.png) | ![风险](https://cdn.jsdelivr.net/gh/hanyuestar/Investment-Management-@v1.0.0/screenshots/desktop-risk.png) |
 
 | 移动端 · 抽屉导航 | 移动端 · 流水卡片化 |
 |---|---|
-| ![移动端抽屉](https://cdn.jsdelivr.net/gh/hanyuestar/Investment-Management-@main/screenshots/mobile-drawer.png) | ![移动端流水](https://cdn.jsdelivr.net/gh/hanyuestar/Investment-Management-@main/screenshots/mobile-transactions.png) |
+| ![移动端抽屉](https://cdn.jsdelivr.net/gh/hanyuestar/Investment-Management-@v1.0.0/screenshots/mobile-drawer.png) | ![移动端流水](https://cdn.jsdelivr.net/gh/hanyuestar/Investment-Management-@v1.0.0/screenshots/mobile-transactions.png) |
 
 ## 维护约定
 
