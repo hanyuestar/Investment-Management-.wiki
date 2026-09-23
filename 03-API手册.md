@@ -138,6 +138,17 @@
 | GET `/reports/monthly` | `{months:[{month,real,net,snap,floatTotal}]}`，无快照月 `floatTotal` 为 null |
 | GET `/reports/yearly` | `{years:[{year,real,net,floatTotal,hasF}]}` |
 
+**资产字段（v5）**：`price`（股票最新价）、`unitPrice`（非股票单位净值，必填 > 0）、`marketValue`（兼容字段）。
+创建时可传 `opening: {qty, costPrice|amount, date}` 录入**期初建仓**，后端自动写入一条 `opening` 事件。
+
+**事件类型**：股票 `buy|sell|div|bonus|split|opening`；非股票 `invest|redeem|income|opening`。
+`invest`/`redeem` **必须传 `qty`（份额）**，`price`（单位净值）缺省时可由 `amount` 反推；金额以 `份额 × 净值` 为准。
+
+**双口径 KPI（v5）**：`totalAssets`（总资产=持仓+现金）、`cash`（现金余额）、`invest`（累计投入=净入金+期初本金）、
+`netDeposit`（净入金）、`openingCost`（期初本金）、`profitAccount`（账户口径收益）、`accountRate`、
+`profitInvest`（持仓口径收益）、`investRate`、`netInvest`（证券净投入）、`buyTotal`（累计买入）。
+`reports.months[]` 增加 `pureFloat`（纯浮动）、`floatTotal`（含浮动）、`netDeposit`。
+
 `/compute` 中 `holdings` 单项结构（前端已据此适配）：
 
 ```json
