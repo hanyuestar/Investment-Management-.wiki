@@ -64,13 +64,14 @@ cd ../server
 - **concentration**：`{list:[{name,type,mv,pct}],top1,top5,byType:{stock,fund,wealth,bond},warnSingle,warnTop5,alerts:[字符串]}`
 - **alerts**：`[{asset,level,msg}]`（**价格预警数组**）。注意：这与独立端点 `GET /api/alerts` 的 `{priceAlerts,concentrationAlerts}` **形状不同**，切勿混用；集中度告警在 `concentration.alerts`（中文字符串数组）。
 
-> ⚠️ `cashFlow` 为 `{id,accountId,date,kind,amount,fx,note}`，`amount` 是**原币**金额，**CNY = amount × fx**，**不存在 `amountCNY` 字段**。
+> ⚠️ `cashFlow` 为 `{id,accountId,date,kind,amount,fx,inputCurrency,inputAmount,note}`，`amount` 是**账户币种**金额，**CNY = amount × fx**。
+> `/api/cashflows` 接口另外返回 `currency`（账户币种）与 `amountCNY`（算好的 CNY 金额）。
 - **tax**：`{dividends:[{asset,market,date,amount,rate,tax,net}],capGain:{CN:{gain,tax},US:{}},divTax,capGainTax,totalTax,rules,capGainRows:[{market,year,gain,tax}]}`
 - **reports**：`{months:[{month,real,net,snap,floatTotal}],years:[{year,real,net,floatTotal,hasF}]}`，无快照月 floatTotal=null
 - **cash**：`{deposit,withdraw,net}`
 
 `/api/state` 原始集合键（均为复数）：`settings, fx, accounts, assets, events, snapshots, benchmarks, cashFlows, dcaPlans`。
-注意：state 的 fx 项**无 id**（删除用 `/api/fx` 列表里的 id）；event 为 `{id,assetId,date,kind,side,qty,price,amount,ratio,fee,fx,isT,note}`；cashFlow.amount 是原币（CNY=amount×fx）；benchmarks 专用接口带 id，state 内仅 {date,value}。
+注意：state 的 fx 项**无 id**（删除用 `/api/fx` 列表里的 id）；event 为 `{id,assetId,date,kind,side,qty,price,amount,ratio,fee,fx,isT,note}`；cashFlow.amount 是账户币种（CNY=amount×fx）；benchmarks 专用接口带 id，state 内仅 {date,value}。
 
 设置白名单键：`costMethod(wavg|fifo)、dividendReducesCost、allocTargets{stock,fund,wealth,bond}(小数)、taxRules{cnDiv{le1m,m1to1y,gt1y},cnCapGain,usDiv,usCapGain}、warnSingle、warnTop5、benchmarkCode`，PUT `/api/auth/settings` 按键浅合并。
 

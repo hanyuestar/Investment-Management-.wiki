@@ -100,8 +100,17 @@
 
 ### 出入金 `/api/cashflows`
 
-- GET `/`：`{id,accountId,date,kind,amount,fx,note}`，`kind` 为 `deposit`/`withdraw`，`amount` 为账户原币金额；
-- POST `/`：同上；CNY 折合额 = amount × fx；
+- GET `/`：`{id,accountId,date,kind,currency,amount,fx,amountCNY,inputCurrency,inputAmount,note}`。
+  `kind` 为 `deposit`/`withdraw`；`currency` 为**账户交易币种**，`amount` 为**账户币种**金额，
+  `fx` 为账户币种→CNY 汇率（CNY 账户恒为 1），`amountCNY` = `amount × fx`；
+  `inputCurrency`/`inputAmount` 为**用户录入时的币种与金额**（用于追溯与显示）。
+- POST `/`：`accountId`/`date`/`kind`/`amount` 必填。
+  `inputCurrency`（`CNY`|`USD`）为**录入币种**，缺省 = 账户币种（向后兼容）。换算规则：
+  - 录入币种 = 账户币种 → 直接入账，**不经换算**；
+  - 账户 USD、录入 CNY → `amount(USD) = inputAmount ÷ fx`；
+  - 账户 CNY、录入 USD → `amount(CNY) = inputAmount × fx`。
+
+  `fx`（USD→CNY）缺省取当日生效汇率；响应含 `amountCNY` 便于前端展示。
 - DELETE `/:id`。
 
 ### 定投计划 `/api/dca-plans`
