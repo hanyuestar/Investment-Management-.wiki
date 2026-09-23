@@ -55,4 +55,6 @@ cd web && npm install && npm run build                        # 前端（由后�
 - 代码仓库地址：https://github.com/hanyuestar/Investment-Management-.git（默认分支 `main`）。
 - Wiki 仓库：https://github.com/hanyuestar/Investment-Management-.wiki.git（默认分支 `master`）。
 
+> 📌 推送姿势、镜像发布纪律、截图采集与 CDN 缓存刷新、口径硬约束等，统一见 [维护约定](维护约定)。
+
 > ⚠️ 税务与再平衡相关内容均为**估算，不构成投资或税务建议**。
