@@ -49,6 +49,12 @@ cd web && npm install && npm run build                        # 前端（由后�
 |---|---|
 | ![移动端抽屉](https://cdn.jsdelivr.net/gh/hanyuestar/Investment-Management-@v1.0.0/screenshots/mobile-drawer.png) | ![移动端流水](https://cdn.jsdelivr.net/gh/hanyuestar/Investment-Management-@v1.0.0/screenshots/mobile-transactions.png) |
 
+## 许可
+
+本项目由 **hanyuestar 独立设计并开发**，采用 **[MIT License](https://github.com/hanyuestar/Investment-Management-/blob/main/LICENSE) + 附加署名条款**：允许自由使用、修改、分发与商用，**但使用者与 Fork／衍生分支必须完整保留原作者署名**。
+
+合作意向 / 定制开发 / 商务授权：**hanyueppy@foxmail.com**
+
 ## 维护约定
 
 - **文档只更新到本 Wiki**，不提交到代码仓库（`.gitignore` 已排除 `docs/`）。
