@@ -51,7 +51,7 @@ cd web && npm install && npm run build                        # 前端（由后�
 
 ## 许可
 
-本项目由 **hanyuestar 独立设计并开发**，采用 **[MIT License](https://github.com/hanyuestar/Investment-Management-/blob/main/LICENSE) + 附加署名条款**：允许自由使用、修改、分发与商用，**但使用者与 Fork／衍生分支必须完整保留原作者署名**。
+本项目由 **hanyuestar 独立设计并开发**，采用 **[MIT License](https://github.com/hanyuestar/Investment-Management-/blob/main/LICENSE) + [附加署名条款](https://github.com/hanyuestar/Investment-Management-/blob/main/LICENSE-ADDITIONAL.md)**：允许自由使用、修改、分发与商用，**但使用者与 Fork／衍生分支必须完整保留原作者署名**。
 
 合作意向 / 定制开发 / 商务授权：**hanyueppy@foxmail.com**
 
