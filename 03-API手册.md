@@ -153,9 +153,10 @@
 **事件类型**：股票 `buy|sell|div|bonus|split|opening`；非股票 `invest|redeem|income|opening`。
 `invest`/`redeem` **必须传 `qty`（份额）**，`price`（单位净值）缺省时可由 `amount` 反推；金额以 `份额 × 净值` 为准。
 
-**双口径 KPI（v5）**：`totalAssets`（总资产=持仓+现金）、`cash`（现金余额）、`invest`（累计投入=净入金+期初本金）、
-`netDeposit`（净入金）、`openingCost`（期初本金）、`profitAccount`（账户口径收益）、`accountRate`、
-`profitInvest`（持仓口径收益）、`investRate`、`netInvest`（证券净投入）、`buyTotal`（累计买入）。
+**单一口径 KPI（v6）**：`totalAssets`（总资产 = 累计投入 + 累计收益）、`invest`（累计投入 = 净入金）、
+`profit`（累计收益，唯一口径）、`rate`（收益率）、`mv`（持仓市值）、`real`（已实现，含分红/利息）、
+`unreal`（浮动）、`cash`（账户现金，诊断用）、`netDeposit` / `openingCost` / `netInvest` / `buyTotal`（明细）。
+另返回 `warnings[]`（数据一致性告警，如「期初建仓缺少对应入金」）。
 `reports.months[]` 增加 `pureFloat`（纯浮动）、`floatTotal`（含浮动）、`netDeposit`。
 
 `/compute` 中 `holdings` 单项结构（前端已据此适配）：
