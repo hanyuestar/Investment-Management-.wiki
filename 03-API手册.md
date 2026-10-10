@@ -58,7 +58,7 @@
 |---|---|---|
 | GET | `/` | 全部资产（含 `alerts`，可能为 null） |
 | POST | `/` | `accountId`、`name`、`code?`、`market`(CN/US/HK)、`type`(stock/fund/wealth/bond)、`currency`、`price`（股票现价）、`marketValue`（非股票市值）；股票必须选市场 |
-| PUT | `/:id` | 可改 `name/code/price/marketValue/alerts`（账户、类型、市场、币种为身份字段，不随编辑变更） |
+| PUT | `/:id` | 可改 `name/code/price/marketValue/alerts`（账户、类型、市场、币种为身份字段，不随编辑变更）；**手改价格/净值/市值会标记 `price_source=manual`**（自动行情同步跳过，`priceDate` 清空） |
 | PUT | `/:id/alerts` | 单独保存预警：`{alerts:{takeProfitPrice,stopLossPrice,takeProfitRate,stopLossRate}}` |
 | DELETE | `/:id` | 删除资产及其全部流水 |
 
@@ -197,6 +197,20 @@
 | GET | `/fx` | 汇率记录（管理视角） |
 | PUT | `/fx` | 汇率维护 |
 | GET | `/stats` | 系统概览：注册/活跃用户数、汇率记录数、SMTP 是否配置 |
+
+## 行情同步 `/api/quotes`
+
+| 方法 | 路径 | 说明 |
+|---|---|---|
+| POST | `/sync` | 按资产代码拉取最新单价并回写（股票→`price`，基金→`unit_price`），盈亏/市值由引擎实时重算。**只更新单价，不改份额** |
+
+- 响应：`{updated:[{id,name,code,field,from,to,date}], unchanged, skippedManual, errors:[{id,name,code,reason}], source:{stocks,funds}}`；
+- 覆盖：`type=stock`（A股/美股，需填代码）与 `type=fund`；未填代码、理财/债券不参与；
+- 数据源：股票主源腾讯、备源新浪；基金主源新浪、备源东财（lsjz）——主源失败或缺标的自动降级，`source` 标明实际来源；
+- 手动维护保护：资产编辑改过价格 → `price_source=manual`，**定时自动同步跳过**；本接口为手动触发、强制刷新（含手动价格），刷新后回到 `auto`；
+- 定时：股票每 15 分钟（`QUOTES_STOCK_CRON`）、基金每日 21:05（`QUOTES_FUND_CRON`）；`CRON_ENABLED=false` 整体关闭；
+- 代码错误：查不到的标的逐个列入 `errors`（名称+代码+原因），前端提示用户修正；
+- 基金为收盘后确认净值（无免费盘中估值源）；休市/净值未公布时报价与现值一致，天然幂等空转。
 
 ## 健康检查
 
