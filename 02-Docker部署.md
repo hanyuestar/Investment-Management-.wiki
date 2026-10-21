@@ -4,7 +4,7 @@
 
 ```bash
 cp .env.example .env
-# 编辑 .env：至少修改 JWT_SECRET、CONFIG_SECRET、ADMIN_PASSWORD
+# 编辑 .env：至少修改 ADMIN_PASSWORD；JWT_SECRET 可留空（首启自动生成并持久化到 data/.jwt-secret）
 docker compose up -d --build
 docker compose logs -f          # 看到监听端口与首启管理员日志后 Ctrl+C
 docker compose ps               # STATUS 应为 healthy
