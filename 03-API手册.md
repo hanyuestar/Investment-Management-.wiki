@@ -66,7 +66,7 @@
 
 | 方法 | 路径 | 说明 |
 |---|---|---|
-| GET | `/` | 支持 `?assetId=`、`?kind=` 过滤 |
+| GET | `/` | 支持 `?assetId=`、`?accountId=`、`?kind=` 过滤；可选 `?limit=&offset=` 分页（SQL 下推，v1.1.0，缺省全量保持兼容），按 `date DESC, id DESC` 排序 |
 | POST | `/` | 新增事件，字段见下 |
 | PUT | `/:id` | 编辑（整体归一化重算） |
 | DELETE | `/:id` | 删除 |
@@ -88,8 +88,16 @@
 
 ### 月末快照 `/api/snapshots`
 
-- GET `/`：列表 `{id,month,total}`；
-- POST `/`：`{month:"YYYY-MM",total}`，同月 upsert；
+- GET `/`：列表 `{id,month,total,source,derivedAt}`；
+- GET `/derive?month=YYYY-MM`：只派生不落库，返回 `{month,asOf,total,byAsset,missingPrice,estimatedPrice,complete,saved,diff,diffPct}`；
+- GET `/report`：**差异报告**（v1.1.0）——全月份「已存快照 vs 事件重放派生」逐月对账，返回 `{summary,rows}`；
+  仅派生完整（`complete=true`，无缺价、无估算）的月份计算 `diff/diffPct`，口径与保存前对比一致；
+  `summary = {months, saved, missing, incomplete, mismatch, maxAbsDiff, maxAbsDiffPct}`，
+  `rows[] = {month, saved, savedSource, derived, complete, missingPrice, estimatedPrice, diff, diffPct}`；
+- POST `/`：`{month:"YYYY-MM",total}`，同月 upsert，`source` 可选 `manual|derived`；
+- POST `/autofill`：**批量回填**（v1.1.0）——按「事件重放 + 净值历史」派生历史月末持仓市值并落库（`source='derived'`）。
+  body 可选 `{from,to,includeCurrent}`，缺省从最早数据月（事件 / 出入金 / 快照最早者）回填到上个月；
+  **已有快照（manual/auto/derived）一律跳过、绝不覆盖**；无持仓月不落快照；返回 `{from,to,filled,skipped,empty,incomplete}`；
 - DELETE `/:month`：按月份删除。
 
 ### 基准点位 `/api/benchmarks`
