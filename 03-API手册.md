@@ -60,6 +60,7 @@
 | POST | `/` | `accountId`、`name`、`code?`、`market`(CN/US/HK)、`type`(stock/fund/wealth/bond)、`currency`、`price`（股票现价）、`marketValue`（非股票市值）；股票必须选市场 |
 | PUT | `/:id` | 可改 `name/code/price/marketValue/alerts`（账户、类型、市场、币种为身份字段，不随编辑变更）；**手改价格/净值/市值会标记 `price_source=manual`**（自动行情同步跳过，`priceDate` 清空） |
 | PUT | `/:id/alerts` | 单独保存预警：`{alerts:{takeProfitPrice,stopLossPrice,takeProfitRate,stopLossRate}}` |
+| GET | `/:id/opening` | **读取期初建仓明细（v1.0.9）**：`{opening:{qty,price,amount,date,fx}\|null, marginCNY}`，供编辑弹窗回填 |
 | PUT | `/:id/opening` | **期初建仓维护（v1.0.9）**：新增或修改，字段 `qty`、`costPrice`（或 `amount`）、`date`、`marginCNY`（期初融资，≤ 期初成本）；返回 `{ok, marginCNY, amount, fx}` |
 | DELETE | `/:id/opening` | **清除期初建仓**：删除 opening 事件并清零期初融资（避免「有负债无资产」） |
 | POST | `/:id/opening/convert-to-buy` | **转为买入/申购**：份额与持仓成本不变，期初融资迁移为该笔买入的融资；返回 `{selfPayCNY, marginCNY, kind}`，账户现金将扣减 `selfPayCNY` |
