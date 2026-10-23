@@ -2,7 +2,7 @@
 
 个人多币种投资记账与绩效 / 税务分析系统的完整文档。**本 Wiki 是项目全部文档的唯一来源**（`docs/` 目录不入代码仓库）。
 
-- 代码仓库：https://github.com/hanyuestar/Investment-Management-.git
+- 代码仓库：https://github.com/Kyson-666/Investment-Management-.git
 - 技术栈：Vue 3 + Vite + Pinia + Element Plus + ECharts ｜ Node/Express + better-sqlite3 + JWT ｜ SQLite 单文件、按用户隔离 ｜ Docker 单容器
 - 定位：个人多币种投资记账，覆盖成本核算、绩效度量（XIRR / TWR / α）、税务估算、资产配置与风险监控
 
@@ -32,31 +32,31 @@ cd web && npm install && npm run build                        # 前端（由后�
 
 ## 界面速览
 
-> 截图由「数据管理 → 载入示例数据」生成，可一键复现（汇率 6.6954，总资产 ¥463,480.44）。完整 12 张见[仓库 README](https://github.com/hanyuestar/Investment-Management-#-界面速览)。
+> 截图由「数据管理 → 载入示例数据」生成，可一键复现（汇率 6.6954，总资产 ¥463,480.44）。完整 12 张见[仓库 README](https://github.com/Kyson-666/Investment-Management-#-界面速览)。
 
 | 总览 · 8 张 KPI + 持仓看板 | 绩效 · XIRR / TWR / 基准 α |
 |---|---|
-| ![总览](https://cdn.jsdelivr.net/gh/hanyuestar/Investment-Management-@v1.0.0/screenshots/desktop-dashboard.png) | ![绩效](https://cdn.jsdelivr.net/gh/hanyuestar/Investment-Management-@v1.0.0/screenshots/desktop-performance.png) |
+| ![总览](https://cdn.jsdelivr.net/gh/Kyson-666/Investment-Management-@v1.0.0/screenshots/desktop-dashboard.png) | ![绩效](https://cdn.jsdelivr.net/gh/Kyson-666/Investment-Management-@v1.0.0/screenshots/desktop-performance.png) |
 
 | 配置 · 目标比例与再平衡 | 风险 · 集中度 + 止盈止损预警 |
 |---|---|
-| ![配置](https://cdn.jsdelivr.net/gh/hanyuestar/Investment-Management-@v1.0.0/screenshots/desktop-allocation.png) | ![风险](https://cdn.jsdelivr.net/gh/hanyuestar/Investment-Management-@v1.0.0/screenshots/desktop-risk.png) |
+| ![配置](https://cdn.jsdelivr.net/gh/Kyson-666/Investment-Management-@v1.0.0/screenshots/desktop-allocation.png) | ![风险](https://cdn.jsdelivr.net/gh/Kyson-666/Investment-Management-@v1.0.0/screenshots/desktop-risk.png) |
 
 | 移动端 · 抽屉导航 | 移动端 · 流水卡片化 |
 |---|---|
-| ![移动端抽屉](https://cdn.jsdelivr.net/gh/hanyuestar/Investment-Management-@v1.0.0/screenshots/mobile-drawer.png) | ![移动端流水](https://cdn.jsdelivr.net/gh/hanyuestar/Investment-Management-@v1.0.0/screenshots/mobile-transactions.png) |
+| ![移动端抽屉](https://cdn.jsdelivr.net/gh/Kyson-666/Investment-Management-@v1.0.0/screenshots/mobile-drawer.png) | ![移动端流水](https://cdn.jsdelivr.net/gh/Kyson-666/Investment-Management-@v1.0.0/screenshots/mobile-transactions.png) |
 
 ## 许可
 
-本项目由 **hanyuestar 独立设计并开发**，采用 **[MIT License](https://github.com/hanyuestar/Investment-Management-/blob/main/LICENSE) + [附加署名条款](https://github.com/hanyuestar/Investment-Management-/blob/main/LICENSE-ADDITIONAL.md)**：允许自由使用、修改、分发与商用，**但使用者与 Fork／衍生分支必须完整保留原作者署名**。
+本项目由 **hanyuestar 独立设计并开发**，采用 **[MIT License](https://github.com/Kyson-666/Investment-Management-/blob/main/LICENSE) + [附加署名条款](https://github.com/Kyson-666/Investment-Management-/blob/main/LICENSE-ADDITIONAL.md)**：允许自由使用、修改、分发与商用，**但使用者与 Fork／衍生分支必须完整保留原作者署名**。
 
 合作意向 / 定制开发 / 商务授权：**hanyueppy@foxmail.com**
 
 ## 维护约定
 
 - **文档只更新到本 Wiki**，不提交到代码仓库（`.gitignore` 已排除 `docs/`）。
-- 代码仓库地址：https://github.com/hanyuestar/Investment-Management-.git（默认分支 `main`）。
-- Wiki 仓库：https://github.com/hanyuestar/Investment-Management-.wiki.git（默认分支 `master`）。
+- 代码仓库地址：https://github.com/Kyson-666/Investment-Management-.git（默认分支 `main`）。
+- Wiki 仓库：https://github.com/Kyson-666/Investment-Management-.wiki.git（默认分支 `master`）。
 
 > 📌 推送姿势、镜像发布纪律、截图采集与 CDN 缓存刷新、口径硬约束等，统一见 [维护约定](维护约定)。
 
